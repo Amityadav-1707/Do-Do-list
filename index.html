@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To Do List — Daily Task Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div class="header-top">
+        <p class="eyebrow">Daily Planner</p>
+        <span id="save-status" class="save-status" role="status" aria-live="polite">
+          Saved locally
+        </span>
+      </div>
+      <h1>To Do List</h1>
+      <p class="subtitle">Add tasks, mark them done, and keep your list saved in your browser.</p>
+    </header>
+
+    <section class="composer-section" aria-label="Add a new task">
+      <form id="task-form" class="task-form" novalidate>
+        <label for="task-input" class="sr-only">New task description</label>
+        <input
+          id="task-input"
+          class="task-input"
+          type="text"
+          name="task"
+          placeholder="What needs to be done today?"
+          autocomplete="off"
+          maxlength="140"
+          required
+        />
+        <button type="submit" class="btn btn-primary">Add Task</button>
+      </form>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+    </section>
+
+    <section class="toolbar" aria-label="Task filters and summary">
+      <div class="filter-group" role="tablist" aria-label="Filter tasks">
+        <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
+          All <span id="count-all" class="badge">0</span>
+        </button>
+        <button type="button" class="filter-btn" data-filter="active" role="tab" aria-selected="false">
+          Active <span id="count-active" class="badge">0</span>
+        </button>
+        <button type="button" class="filter-btn" data-filter="completed" role="tab" aria-selected="false">
+          Done <span id="count-completed" class="badge">0</span>
+        </button>
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" id="save-btn" class="btn btn-secondary" title="Save tasks to LocalStorage">
+          Save List
+        </button>
+        <button type="button" id="clear-completed-btn" class="btn btn-ghost" hidden>
+          Clear Done
+        </button>
+      </div>
+    </section>
+
+    <section class="list-section" aria-label="Task list">
+      <ul id="task-list" class="task-list"></ul>
+      <div id="empty-state" class="empty-state" hidden>
+        <p class="empty-title" id="empty-title">No tasks yet</p>
+        <p class="empty-hint" id="empty-hint">Type a task above and press Enter or click Add Task.</p>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p id="summary-text">0 tasks remaining</p>
+      <p class="storage-note">Stored with <code>localStorage</code></p>
+    </footer>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
