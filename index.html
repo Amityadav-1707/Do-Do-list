@@ -16,8 +16,66 @@
         </span>
       </div>
       <h1>To Do List</h1>
-      <p class="subtitle">Add tasks, mark them done, and keep your list saved in your browser.</p>
+      <p class="subtitle">Plan tasks by date, track daily progress, and keep everything saved in your browser.</p>
     </header>
+
+    <section class="date-nav" aria-label="Date navigation">
+      <div class="date-nav-controls">
+        <button
+          type="button"
+          id="prev-day-btn"
+          class="date-step-btn"
+          aria-label="Previous day"
+          title="Previous day"
+        >
+          &#8249;
+        </button>
+
+        <div class="date-current">
+          <span id="selected-date-label" class="selected-date-label">Today</span>
+          <label for="date-picker" class="sr-only">Jump to date</label>
+          <input
+            id="date-picker"
+            class="date-picker"
+            type="date"
+            aria-label="Jump to date"
+          />
+        </div>
+
+        <button
+          type="button"
+          id="next-day-btn"
+          class="date-step-btn"
+          aria-label="Next day"
+          title="Next day"
+        >
+          &#8250;
+        </button>
+      </div>
+
+      <div class="date-nav-actions">
+        <button
+          type="button"
+          id="overdue-btn"
+          class="btn btn-overdue"
+          hidden
+          title="View overdue tasks"
+        >
+          0 overdue
+        </button>
+        <button type="button" id="today-btn" class="btn btn-secondary">
+          Today
+        </button>
+        <button
+          type="button"
+          id="all-dates-btn"
+          class="btn btn-secondary"
+          aria-pressed="false"
+        >
+          All Dates
+        </button>
+      </div>
+    </section>
 
     <section class="composer-section" aria-label="Add a new task">
       <form id="task-form" class="task-form" novalidate>
@@ -27,9 +85,18 @@
           class="task-input"
           type="text"
           name="task"
-          placeholder="What needs to be done today?"
+          placeholder="What needs to be done?"
           autocomplete="off"
           maxlength="140"
+          required
+        />
+        <label for="task-date-input" class="sr-only">Task date</label>
+        <input
+          id="task-date-input"
+          class="task-date-input"
+          type="date"
+          name="dueDate"
+          aria-label="Task date"
           required
         />
         <button type="submit" class="btn btn-primary">Add Task</button>
@@ -61,7 +128,7 @@
     </section>
 
     <section class="list-section" aria-label="Task list">
-      <ul id="task-list" class="task-list"></ul>
+      <div id="task-list" class="task-groups"></div>
       <div id="empty-state" class="empty-state" hidden>
         <p class="empty-title" id="empty-title">No tasks yet</p>
         <p class="empty-hint" id="empty-hint">Type a task above and press Enter or click Add Task.</p>

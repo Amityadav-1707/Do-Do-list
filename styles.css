@@ -14,6 +14,8 @@
   --success-soft: #dcfce7;
   --danger: #b91c1c;
   --danger-soft: #fee2e2;
+  --warning: #b45309;
+  --warning-soft: #fef3c7;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 18px;
@@ -56,7 +58,7 @@ body {
 
 .app-shell {
   width: 100%;
-  max-width: 620px;
+  max-width: 660px;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
@@ -112,6 +114,130 @@ body {
   margin: 0.35rem 0 0;
   color: var(--text-secondary);
   font-size: 0.95rem;
+}
+
+/* Date Navigation */
+.date-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  margin-bottom: 1.1rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.date-nav.is-all-dates .date-nav-controls {
+  opacity: 0.75;
+}
+
+.date-nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.date-step-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.date-step-btn:hover {
+  border-color: var(--border-strong);
+  background: #faf9f6;
+}
+
+.date-current {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.selected-date-label {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  padding: 0 0.2rem;
+}
+
+.date-picker,
+.task-date-input {
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.36rem 0.55rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.task-date-input {
+  background: var(--bg-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.75rem;
+  font-size: 0.88rem;
+}
+
+.date-picker:focus,
+.task-date-input:focus {
+  outline: none;
+  background: var(--bg-card);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.date-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.btn-secondary.is-active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.btn-secondary.is-active:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.btn-overdue {
+  background: var(--warning-soft);
+  color: var(--warning);
+  border-color: #fde68a;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+.btn-overdue:hover {
+  background: #fde68a;
 }
 
 /* Composer */
@@ -174,7 +300,10 @@ body {
 .btn:focus-visible,
 .filter-btn:focus-visible,
 .task-checkbox:focus-visible,
-.icon-btn:focus-visible {
+.icon-btn:focus-visible,
+.date-step-btn:focus-visible,
+.date-group-jump:focus-visible,
+.task-date-inline:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -284,6 +413,62 @@ body {
   padding: 0.75rem 0;
 }
 
+.task-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.date-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.date-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.2rem 0.15rem;
+}
+
+.date-group-jump {
+  border: none;
+  background: transparent;
+  padding: 0.15rem 0.35rem;
+  margin-left: -0.35rem;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.date-group-jump:hover {
+  background: var(--bg-subtle);
+  color: var(--accent);
+}
+
+.date-group-jump.is-today {
+  color: var(--accent);
+}
+
+.date-group-jump.is-overdue {
+  color: var(--danger);
+}
+
+.date-group-count {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
 .task-list {
   list-style: none;
   margin: 0;
@@ -310,6 +495,15 @@ body {
 
 .task-item.is-completed {
   background: #faf9f6;
+}
+
+.task-item.is-overdue {
+  border-color: #fecaca;
+  background: #fffafa;
+}
+
+.task-item.is-overdue:hover {
+  border-color: #fca5a5;
 }
 
 .task-checkbox {
@@ -364,16 +558,66 @@ body {
 }
 
 .task-meta {
-  display: block;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
   font-size: 0.74rem;
   color: var(--text-muted);
-  margin-top: 0.12rem;
+  margin-top: 0.25rem;
+}
+
+.task-status-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.task-date-inline {
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 0.12rem 0.4rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.task-date-inline:hover {
+  border-color: var(--border-strong);
+  background: #e9e4da;
 }
 
 .task-actions {
   display: flex;
   align-items: center;
   gap: 0.25rem;
+}
+
+.btn-move-today {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.28rem 0.55rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-move-today:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: #bfdbfe;
 }
 
 .icon-btn {
@@ -441,13 +685,21 @@ body {
   border-radius: 5px;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 560px) {
   body {
     padding: 1rem 0.75rem;
   }
 
   .app-shell {
     padding: 1.35rem;
+  }
+
+  .date-nav {
+    align-items: stretch;
+  }
+
+  .date-nav-actions {
+    justify-content: flex-start;
   }
 
   .task-form {

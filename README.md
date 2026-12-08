@@ -4,6 +4,9 @@ A clean, lightweight To Do List web application built with **HTML**, **CSS**, **
 
 ## Features
 
+- **Manage tasks date-wise** with previous/next day steppers, a date picker, a **Today** shortcut, and an **All Dates** grouped view
+- **Schedule & reschedule tasks** by picking a due date when adding a task, editing the inline date on any task, or moving past/future tasks **To Today**
+- **Overdue tracking** highlights incomplete tasks from earlier dates and lets you jump to them in one click
 - **Add tasks** via the input form or by pressing `Enter`
 - **Mark tasks complete** with interactive checkboxes and completion counts
 - **Save tasks** automatically to browser `localStorage` (plus a manual **Save List** trigger)
